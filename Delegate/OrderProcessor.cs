@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace SmartOrderProcessor
 {
     /// <summary>
-    /// Класс для обработки заказов с использованием делегатов и событий.
+    /// Обработчик заказов.
     /// </summary>
     public sealed class OrderProcessor
     {
@@ -90,14 +90,7 @@ namespace SmartOrderProcessor
             // Получаем список всех подписчиков
             foreach (var handler in OrderProcessed.GetInvocationList())
             {
-                try
-                {
-                    ((EventHandler<OrderProcessedEventArgs>)handler).Invoke(this, eventArgs);
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine($"[ОШИБКА ПОДПИСЧИКА] Один из обработчиков вызвал исключение: {ex.Message}");
-                }
+                ((EventHandler<OrderProcessedEventArgs>)handler).Invoke(this, eventArgs);
             }
         }
         #endregion

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace SmartOrderProcessor
 {
     /// <summary>
-    /// Главный класс программы для демонстрации работы OrderProcessor.
+    /// Демонстрация работы OrderProcessor.
     /// </summary>
     class Program
     {
@@ -65,7 +65,7 @@ namespace SmartOrderProcessor
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Критическая ошибка: {ex.Message}");
+                Console.WriteLine($"Критическая ошибка: {ex}");
             }
 
             // 6. Отписка
