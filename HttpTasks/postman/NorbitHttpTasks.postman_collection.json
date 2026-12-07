@@ -1,0 +1,148 @@
+{
+  "info": {
+    "name": "NORBIT HTTP Tasks",
+    "description": "Коллекция запросов для задания D: курсы валют ЦБ РФ и работа с тестовым REST API пользователей.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "date",
+      "value": "14/01/2025",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "ЦБ РФ",
+      "description": "Получение курсов валют на заданную дату.",
+      "item": [
+        {
+          "name": "GET курсы валют на дату",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://www.cbr.ru/scripts/XML_daily.asp?date_req={{date}}",
+              "protocol": "https",
+              "host": [
+                "www",
+                "cbr",
+                "ru"
+              ],
+              "path": [
+                "scripts",
+                "XML_daily.asp"
+              ],
+              "query": [
+                {
+                  "key": "date_req",
+                  "value": "{{date}}",
+                  "description": "Дата в формате ДД/ММ/ГГГГ"
+                }
+              ]
+            },
+            "description": "Возвращает XML со списком валют. Ожидается HTTP 200 и XML-ответ."
+          },
+          "response": [
+            {
+              "name": "Пример ответа",
+              "originalRequest": {
+                "method": "GET",
+                "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req={{date}}"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "xml",
+              "body": "<?xml version=\"1.0\" encoding=\"windows-1251\"?>\n<ValCurs Date=\"14.01.2025\" name=\"Foreign Currency Market\">\n  <Valute ID=\"R01235\">\n    <NumCode>840</NumCode>\n    <CharCode>USD</CharCode>\n    <Nominal>1</Nominal>\n    <Name>Доллар США</Name>\n    <Value>102,0000</Value>\n  </Valute>\n</ValCurs>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dummy REST API",
+      "description": "Создание пользователя и получение списка сотрудников. Если dummy.restapiexample.com недоступен, используйте резервный источник https://jsonplaceholder.typicode.com/users.",
+      "item": [
+        {
+          "name": "POST create пользователя",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Тестовый Пользователь\",\n  \"salary\": \"1500\",\n  \"age\": \"30\"\n}"
+            },
+            "url": {
+              "raw": "https://dummy.restapiexample.com/api/v1/create",
+              "protocol": "https",
+              "host": [
+                "dummy",
+                "restapiexample",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "create"
+              ]
+            },
+            "description": "Создаёт пользователя. Ожидается HTTP 200 и JSON с созданным пользователем."
+          },
+          "response": [
+            {
+              "name": "Пример ответа",
+              "originalRequest": {
+                "method": "POST",
+                "url": "https://dummy.restapiexample.com/api/v1/create"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"name\": \"Тестовый Пользователь\",\n    \"salary\": \"1500\",\n    \"age\": \"30\",\n    \"id\": 1\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET список сотрудников",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummy.restapiexample.com/api/v1/employees",
+              "protocol": "https",
+              "host": [
+                "dummy",
+                "restapiexample",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "employees"
+              ]
+            },
+            "description": "Возвращает список сотрудников. Ожидается HTTP 200."
+          },
+          "response": [
+            {
+              "name": "Пример ответа",
+              "originalRequest": {
+                "method": "GET",
+                "url": "https://dummy.restapiexample.com/api/v1/employees"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"status\": \"success\",\n  \"data\": [\n    { \"id\": 1, \"employee_name\": \"Tiger Nixon\", \"employee_salary\": 320800, \"employee_age\": 61 }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

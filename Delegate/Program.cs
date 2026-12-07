@@ -65,7 +65,8 @@ namespace SmartOrderProcessor
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Критическая ошибка: {ex}");
+                Console.WriteLine($"Ожидаемая демонстрационная ошибка в подписчике: {ex.Message}");
+                Console.WriteLine("Так и задумано: издатель вызывает подписчиков по очереди и не скрывает их исключения.");
             }
 
             // 6. Отписка
@@ -73,7 +74,7 @@ namespace SmartOrderProcessor
             processor.OrderProcessed -= brokenHandler;
             processor.OrderProcessed -= emailHandler;
 
-            processor.Process(
+            decimal secondTotal = processor.Process(
                 orderId: 102,
                 items: new List<OrderItem> { new OrderItem("Книга", 20m, 1) },
                 shouldProcess: filterValidItems,
@@ -81,6 +82,8 @@ namespace SmartOrderProcessor
                 calculateItemTotal: calculateTotal,
                 log: null
             );
+
+            Console.WriteLine($"\nУСПЕХ: заказ #102 обработан без ошибок, итого {secondTotal:f2} руб.");
 
             Console.ReadLine();
         }

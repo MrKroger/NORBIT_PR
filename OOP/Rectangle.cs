@@ -77,9 +77,9 @@ public class Rectangle
     public override string ToString()
     {
         return
-            $"Прямоугольник с координатами ({X}, {Y})"+
-            $"Размеры: {Width} x {Height}"+
-            $"Площадь: {Area:f2}"+
+            $"Прямоугольник с координатами ({X}, {Y})" + Environment.NewLine +
+            $"Размеры: {Width} x {Height}" + Environment.NewLine +
+            $"Площадь: {Area:f2}" + Environment.NewLine +
             $"Периметр: {Perimeter:f2}";
     }
 }

@@ -12,3 +12,21 @@ obj/
 .idea/
 *.log
 .env
+TZ.md
+
+
+# Материалы подготовки практики (не коммитить)
+AGENT_TASKS.md
+HANDOFF.md
+.lanit_dump_v3.md
+.lanit_course_dump.md
+.tmp_tasks/
+.build_tz.ps1
+.inject_tasks.ps1
+# Файлы локальной БД (SQLite)
+*.db
+*.db-shm
+*.db-wal
+# Node.js / Vue
+node_modules/
+dist/

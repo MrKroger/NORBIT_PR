@@ -57,10 +57,11 @@ public class SmartStack<T> : IEnumerable<T>, IEnumerable
         _items = new T[tempArray.Length > 0 ? tempArray.Length : DefaultCapacity];
         _count = tempArray.Length;
 
-        // Заполняем стек в обратном порядке
+        // Копируем в исходном порядке: последний элемент коллекции окажется
+        // в конце массива, то есть на вершине стека.
         for (var i = 0; i < tempArray.Length; i++)
         {
-            _items[i] = tempArray[tempArray.Length - 1 - i];
+            _items[i] = tempArray[i];
         }
     }
     #endregion 
@@ -125,8 +126,9 @@ public class SmartStack<T> : IEnumerable<T>, IEnumerable
 
         EnsureCapacity(_count + tempArray.Length);
 
-        // Добавляем в обратном порядке, чтобы последний элемент стал вершиной
-        for (var i = tempArray.Length - 1; i >= 0; i--)
+        // Добавляем в порядке коллекции: каждый следующий элемент ложится выше,
+        // поэтому последний элемент коллекции становится вершиной стека.
+        for (var i = 0; i < tempArray.Length; i++)
         {
             _items[_count] = tempArray[i];
             _count++;
